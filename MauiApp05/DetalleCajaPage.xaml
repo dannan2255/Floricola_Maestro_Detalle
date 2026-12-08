@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp05.DetalleCajaPage"
+             Title="Detalle de Caja"
+             BackgroundImageSource="imagen.png">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+
+            <Label Text="DETALLE DE CAJA" FontSize="22" HorizontalOptions="Center" />
+
+            <Label x:Name="EstadoLabel" Text="Estado: Armando" FontAttributes="Bold" />
+            <Label x:Name="FechaCierreLabel" Text="" />
+
+            <Label Text="Cliente" />
+            <Entry x:Name="ClienteEntry" Placeholder="Ingrese el cliente" />
+
+            <Label Text="Código de Etiqueta" />
+            <Entry x:Name="CodigoEtiquetaEntry" Placeholder="Ingrese el código" />
+
+            <Label Text="Tipo de Caja (QB o HB)" />
+            <Picker x:Name="TipoCajaPicker" Title="Seleccione tipo">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>QB</x:String>
+                        <x:String>HB</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Button x:Name="cmdGuardarCaja" Text="Guardar Caja" Clicked="cmdGuardarCaja_Clicked" />
+            <Button x:Name="cmdCerrarCaja" Text="Cerrar Caja" Clicked="cmdCerrarCaja_Clicked" />
+            <Button x:Name="cmdReabrirCaja" Text="Reabrir Caja" Clicked="cmdReabrirCaja_Clicked" />
+            <Button x:Name="cmdEliminarCaja" Text="Eliminar Caja" Clicked="cmdEliminarCaja_Clicked" />
+
+            <Label Text="Resumen de la Caja:" FontAttributes="Bold" />
+            <Label x:Name="BonchesResumenLabel" Text="Bonches: 0" />
+            <Label x:Name="TallosResumenLabel" Text="Total tallos: 0" />
+            <Label x:Name="VariedadesResumenLabel" Text="Variedades distintas: 0" />
+
+            <Label Text="Bonches de esta Caja:" FontAttributes="Bold" />
+            <Button x:Name="cmdNuevoBonche" Text="Nuevo Bonche" Clicked="cmdNuevoBonche_Clicked" BackgroundColor="Violet" />
+
+            <CollectionView
+                x:Name="BonchesCollectionView"
+                SelectionMode="Single"
+                SelectionChanged="BonchesCollectionView_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Padding="8">
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="Cosechador:" FontAttributes="Bold" />
+                                <Label Text="{Binding Cosechador}" FontAttributes="Bold" />
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="Bloque:" />
+                                <Label Text="{Binding Bloque}" />
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="Longitud (cm):" />
+                                <Label Text="{Binding LongitudCm}" />
+                                <Label Text="| Tallos:" />
+                                <Label Text="{Binding Tallos}" />
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="Causa rechazo:" />
+                                <Label Text="{Binding CausaRechazo}" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button x:Name="cmdVolver" Text="Volver" Clicked="cmdVolver_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

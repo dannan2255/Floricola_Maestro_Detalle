@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp05.ReporteRechazosPage"
+             Title="Reporte de Rechazos"
+             BackgroundImageSource="imagen.png">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+
+            <Label Text="REPORTE DE RECHAZOS" FontSize="22" HorizontalOptions="Center" />
+
+            <Label x:Name="TotalRechazosLabel" Text="Total rechazados: 0" FontAttributes="Bold" />
+
+            <CollectionView x:Name="RechazosCollectionView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Padding="8">
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="Causa:" FontAttributes="Bold" />
+                                <Label Text="{Binding CausaRechazo}" FontAttributes="Bold" />
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="Cosechador:" />
+                                <Label Text="{Binding Cosechador}" />
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="Bloque:" />
+                                <Label Text="{Binding Bloque}" />
+                                <Label Text="| Longitud (cm):" />
+                                <Label Text="{Binding LongitudCm}" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button x:Name="cmdVolver" Text="Volver" Clicked="cmdVolver_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

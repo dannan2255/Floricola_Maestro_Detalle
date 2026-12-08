@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp05.ListaCajasPage"
+             Title="Lista de Cajas"
+             BackgroundImageSource="imagen.png">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+
+            <Label Text="LISTA DE CAJAS" FontSize="22" HorizontalOptions="Center" />
+ 
+
+            <Button x:Name="cmdNuevaCaja" Text="Nueva Caja" Clicked="cmdNuevaCaja_Clicked" FontSize="24" FontAttributes="Bold"/>
+            <Button x:Name="cmdReporteRechazos" Text="Reporte de Rechazos" Clicked="cmdReporteRechazos_Clicked" FontSize="24" FontAttributes="Bold" />
+
+            <Label Text="Cajas registradas:" FontAttributes="Bold" />
+
+            <CollectionView
+                x:Name="CajasCollectionView"
+                SelectionMode="Single"
+                SelectionChanged="CajasCollectionView_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Padding="8">
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="Etiqueta:" FontAttributes="Bold" />
+                                <Label Text="{Binding CodigoEtiqueta}" FontAttributes="Bold" />
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="Cliente:" />
+                                <Label Text="{Binding Cliente}" />
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="Tipo:" />
+                                <Label Text="{Binding TipoCaja}" />
+                                <Label Text="| Estado:" />
+                                <Label Text="{Binding Estado}" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

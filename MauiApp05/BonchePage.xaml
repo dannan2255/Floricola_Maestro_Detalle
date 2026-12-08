@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp05.BonchePage"
+             Title="Bonche"
+             BackgroundImageSource="imagen.png">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+
+            <Label Text="REGISTRO DE BONCHE" FontSize="22" HorizontalOptions="Center" />
+
+            <Label Text="Variedad" />
+            <Picker
+                x:Name="VariedadPicker"
+                Title="Seleccione variedad"
+                ItemDisplayBinding="{Binding Nombre}"
+                SelectedIndexChanged="VariedadPicker_SelectedIndexChanged" />
+
+            <Label x:Name="RangoVariedadLabel" Text="Rango permitido:" />
+
+            <Label Text="Bloque" />
+            <Entry x:Name="BloqueEntry" Placeholder="Ingrese el bloque" />
+
+            <Label Text="Cosechador" />
+            <Entry x:Name="CosechadorEntry" Placeholder="Ingrese el cosechador" />
+
+            <Label Text="Longitud (cm)" />
+            <Entry
+                x:Name="LongitudEntry"
+                Placeholder="Ingrese longitud en cm"
+                Keyboard="Numeric"
+                TextChanged="LongitudEntry_TextChanged" />
+
+            <Label x:Name="TallosLabel" Text="Tallos: 25" FontAttributes="Bold" />
+
+            <Label Text="¿Rechazado?" />
+            <Switch x:Name="RechazadoSwitch" Toggled="RechazadoSwitch_Toggled" />
+
+            <Label x:Name="CausaRechazoLabel" Text="Causa de rechazo" IsVisible="False" />
+            <Entry x:Name="CausaRechazoEntry" Placeholder="Ingrese la causa" IsVisible="False" />
+
+            <Button x:Name="cmdGuardar" Text="Guardar Bonche" Clicked="cmdGuardar_Clicked" />
+            <Button x:Name="cmdEliminar" Text="Eliminar Bonche" Clicked="cmdEliminar_Clicked" IsVisible="False" />
+            <Button x:Name="cmdVolver" Text="Volver" Clicked="cmdVolver_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
